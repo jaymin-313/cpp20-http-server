@@ -126,7 +126,7 @@ Dependencies are fetched automatically by CMake if not found:
 ### Windows (PowerShell)
 
 ```powershell
-cd "d:\C++\C++ Project"
+cd /path/to/project
 cmake -S . -B build -G Ninja -DHTTP_SERVER_BUILD_TESTS=ON
 cmake --build build
 ```
@@ -210,24 +210,3 @@ On `Ctrl+C`:
 - in-flight tasks are allowed to finish
 - worker threads are joined
 - sockets and resources are released by RAII wrappers
-
-## Why This Is a Good Intermediate C++ Project
-
-This project gives practical exposure to:
-- modern C++ class design
-- RAII resource management
-- concurrent programming primitives
-- network programming
-- error handling strategy
-- unit testing + CMake integration
-
-## Suggested Next Improvements
-
-If you want to push this toward advanced level:
-- integrate `Config` into `main.cpp` (port/static dir/thread count)
-- add request body parsing (`Content-Length`, chunked encoding)
-- add structured logging in server flow
-- add route parameters (`/users/:id`)
-- add integration tests (real socket-level tests)
-- add optional TLS support
-- add benchmark and load test scripts

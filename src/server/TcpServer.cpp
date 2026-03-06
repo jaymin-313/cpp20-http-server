@@ -63,6 +63,8 @@ TcpServer::TcpServer(std::uint16_t port, int backlog, std::size_t threadCount)
         throw std::invalid_argument("Backlog must be greater than 0");
     }
 
+    router_.setStaticDirectory("public");
+
     addRoute("GET", "/", [](const HTTPRequest&) {
         HTTPResponse response;
         response.setStatus(200, "OK");
